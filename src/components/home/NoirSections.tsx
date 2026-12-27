@@ -227,6 +227,12 @@ export function VisitSection() {
           >
             WHATSAPP 預約
           </a>
+          <Link
+            href="/price"
+            className="inline-flex items-center min-h-11 mt-4 md:mt-8 ml-3 border border-brand-line px-6 font-condensed font-bold tracking-[0.3em] text-sm hover:border-brand-ink transition-colors"
+          >
+            PRICE 價目
+          </Link>
         </div>
       </div>
 

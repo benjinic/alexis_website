@@ -1,10 +1,16 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-// 初始化 Resend 引擎
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(request: Request) {
+  // Resend 金鑰檢查移至寄送請求，令建置在無郵件金鑰時仍可完成（2026-12-25 恢復修復）
+  if (!process.env.RESEND_API_KEY) {
+    return NextResponse.json(
+      { success: false, code: 'RESEND_NOT_CONFIGURED', message: 'Receipt email is not configured.' },
+      { status: 503 }
+    );
+  }
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   try {
     // 1. 接收前端傳來的訂單資料
     let body: { email?: string; orderNumber?: string; name?: string };
