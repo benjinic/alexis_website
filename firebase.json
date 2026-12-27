@@ -13,8 +13,8 @@
     "rewrites": [
       {
         "source": "**",
-        "function": {
-          "functionId": "nextServer",
+        "run": {
+          "serviceId": "nextserver",
           "region": "us-central1"
         }
       }
