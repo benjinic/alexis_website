@@ -18,6 +18,7 @@ export function FullScreenMenu() {
   const menuItems = [
     { label: 'THE RULES', href: '/rules' },
     { label: 'LOOKBOOK', href: '/lookbook' },
+    { label: 'PRICE', href: '/price' },
     { label: 'PROCESS', href: '/process' },
     { label: 'CLOTH', href: '/catalog' },
     { label: 'VISIT', href: '/visit' },
