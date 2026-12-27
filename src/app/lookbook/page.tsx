@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { LookbookSection } from '@/components/home/NoirSections';
+import { InteractiveLookbook } from '@/components/home/InteractiveLookbook';
 
 export const metadata: Metadata = {
   title: 'LOOKBOOK | ALEXIS 雅思洋服',
-  description: 'SEVEN WAYS TO WEAR IT. 同一套西裝，不止一種男人。',
+  description: 'DRAG TO BREAK ONE. 手指拖拉，格仔外套升起。單件外套 HK$4,000 起，兩件套 HK$5,000 起，中環預約量身。',
 };
 
 export default function LookbookPage() {
-  return <LookbookSection />;
+  return <InteractiveLookbook />;
 }
