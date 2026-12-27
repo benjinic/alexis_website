@@ -19,7 +19,7 @@
     "firebase-functions": "^7.2.2",
     "genkit": "^1.27.0",
     "import-in-the-middle": "^3.0.0",
-    "next": "^16.1.6",
+    "next": "16.5.2",
     "require-in-the-middle": "^8.0.1"
   },
   "devDependencies": {
