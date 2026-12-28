@@ -20,8 +20,8 @@ type ItemId = (typeof ITEMS)[number]['id'];
 type Phase = 'choose' | 'walk' | 'ready';
 
 // 行出每格出現時間（ms）：01–04 由右入場，05 中間停頓約 540ms，06–11 向前行近定格。
-const WALK_TIMES = [0, 270, 540, 810, 1080, 1620, 1890, 2160, 2430, 2650, 2870];
-const WALK_END = 3050;
+const WALK_TIMES = [0, 400, 800, 1200, 1600, 2400, 2800, 3200, 3600, 3950, 4300];
+const WALK_END = 4600;
 const LIFT_AT = 0.72; // 外套升到呢個位先出價格標籤
 
 export function InteractiveLookbook() {
@@ -82,7 +82,7 @@ export function InteractiveLookbook() {
         return img.decode().catch(() => undefined);
       }),
     ).then(() => {
-      if (!cancelled) setTimeout(playWalk, 600);
+      if (!cancelled) setTimeout(playWalk, 1000);
     });
     return () => {
       cancelled = true;
@@ -176,20 +176,28 @@ export function InteractiveLookbook() {
               draggable={false}
               className="absolute inset-0 h-full w-full object-cover"
             />
-            {phase !== 'choose' && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={CHECKED_WALK_FRAMES[walkIndex]}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                className="absolute inset-0 h-full w-full object-cover"
-                style={{
-                  objectPosition: '50% 26%',
-                  opacity: phase === 'walk' ? 1 : Math.max(0, 1 - progress / 0.1),
-                }}
-              />
-            )}
+            {phase !== 'choose' &&
+              CHECKED_WALK_FRAMES.map((src, i) => (
+                // 11 格預先疊好逐格顯示，唔好換 src（iOS 換圖畫唔切會跳格）
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={i}
+                  src={src}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  style={{
+                    objectPosition: '50% 26%',
+                    opacity:
+                      i === walkIndex
+                        ? phase === 'walk'
+                          ? 1
+                          : Math.max(0, 1 - progress / 0.1)
+                        : 0,
+                  }}
+                />
+              ))}
             <span className="absolute left-3 top-3 bg-brand-paper/85 px-2 py-1 font-jetbrains text-[10px] tracking-[0.25em]">
               AI 生成造型圖
             </span>
