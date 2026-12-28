@@ -68,6 +68,14 @@ export function InteractiveLookbook() {
     walkTimersRef.current.push(setTimeout(() => setPhase('ready'), WALK_END));
   }, []);
 
+  // MD 2026-12-28：入頁自動行出，唔使撳揀款掣（單一造型）。
+  const autoPlayedRef = useRef(false);
+  useEffect(() => {
+    if (autoPlayedRef.current) return;
+    autoPlayedRef.current = true;
+    playWalk();
+  }, [playWalk]);
+
   const snap = useCallback((from: number) => {
     const target = from >= 0.5 ? 1 : 0;
     const start = performance.now();
