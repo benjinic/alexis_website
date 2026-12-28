@@ -69,11 +69,24 @@ export function InteractiveLookbook() {
   }, []);
 
   // MD 2026-12-28：入頁自動行出，唔使撳揀款掣（單一造型）。
+  // 等行出格全部 decode 晒再停 600ms 先播，避免頁面未顯示就播完。
   const autoPlayedRef = useRef(false);
   useEffect(() => {
     if (autoPlayedRef.current) return;
     autoPlayedRef.current = true;
-    playWalk();
+    let cancelled = false;
+    Promise.all(
+      CHECKED_WALK_FRAMES.map((src) => {
+        const img = new Image();
+        img.src = src;
+        return img.decode().catch(() => undefined);
+      }),
+    ).then(() => {
+      if (!cancelled) setTimeout(playWalk, 600);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [playWalk]);
 
   const snap = useCallback((from: number) => {
